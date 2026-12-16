@@ -1,0 +1,11 @@
+[package]
+name = "{{project-name}}"
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+description = "Rust application using Mailwoman for postal-address parsing and geocoding."
+
+[dependencies]
+anyhow = "1"
+mailwoman-client = "6.0.0"
+tokio = { version = "1", features = ["macros", "rt-multi-thread"] }

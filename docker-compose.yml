@@ -1,0 +1,25 @@
+services:
+  mailwoman:
+    image: ghcr.io/sister-software/mailwoman:{{mailwoman_version}}
+    platform: linux/amd64
+    ports:
+      - "127.0.0.1:${MAILWOMAN_PORT:-{{mailwoman_port}}}:3000"
+    volumes:
+      - ${MAILWOMAN_DATA_HOST:-./mailwoman-data}:/data:ro
+    environment:
+      MAILWOMAN_DATA_ROOT: /data
+      MAILWOMAN_REFUSE_OBLIGATIONS: "${MAILWOMAN_REFUSE_OBLIGATIONS:-{{refuse_obligations}}}"
+      # Optional commercial license key (leave unset for AGPL-3.0-only use).
+      MAILWOMAN_LICENSE_KEY: "${MAILWOMAN_LICENSE_KEY:-}"
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "node",
+          "-e",
+          "fetch('http://127.0.0.1:3000/health').then((r) => process.exit(r.ok ? 0 : 1)).catch(() => process.exit(1))",
+        ]
+      interval: 30s
+      timeout: 5s
+      start_period: 60s
+      retries: 3

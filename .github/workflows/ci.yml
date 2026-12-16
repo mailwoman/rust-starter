@@ -1,0 +1,32 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  verify-template:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out template
+        uses: actions/checkout@v4
+
+      - name: Install Rust toolchain
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Install cargo-generate
+        uses: taiki-e/install-action@cargo-generate
+
+      - name: Render cargo-generate template with defaults
+        run: cargo generate --path . --name rendered-rust-app --destination /tmp --silent
+
+      - name: Check and test generated crate against crates.io mailwoman-client
+        working-directory: /tmp/rendered-rust-app
+        run: |
+          cargo check --all-targets
+          cargo test
+
+      - name: Validate docker-compose.yml
+        working-directory: /tmp/rendered-rust-app
+        run: docker compose config -q

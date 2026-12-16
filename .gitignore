@@ -1,0 +1,4 @@
+/target
+.env
+mailwoman-data/
+.DS_Store

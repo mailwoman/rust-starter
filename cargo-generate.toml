@@ -1,0 +1,23 @@
+[template]
+cargo_generate_version = ">=0.20.0"
+exclude = [".github"]
+
+[placeholders.mailwoman_version]
+type = "string"
+prompt = "Mailwoman container image tag from ghcr.io/sister-software/mailwoman?"
+default = "12.6.0"
+
+[placeholders.mailwoman_port]
+type = "string"
+prompt = "Localhost port to expose the Mailwoman /v1 HTTP API?"
+default = "3000"
+
+[placeholders.refuse_obligations]
+type = "string"
+prompt = "Comma-separated dataset license obligations to refuse (leave empty to allow all)?"
+default = "share-alike"
+
+[placeholders.author_name]
+type = "string"
+prompt = "Author or organization name for LICENSE?"
+default = "Mailwoman User"
