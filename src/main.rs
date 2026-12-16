@@ -2,7 +2,8 @@ use anyhow::Result;
 use mailwoman_client::{
     libpostal, mailwoman, nominatim, photon,
     mailwoman::types::{
-        BatchRequest, BatchResponseResultsItem, GeocodeRequest, ParseRequest,
+        BatchRequest, BatchRequestAddressesItem, BatchResponseResultsItem, GeocodeRequest,
+        GeocodeRequestAddress, ParseRequest, ParseRequestAddress,
     },
     photon::types::PhotonResponse,
 };
@@ -39,7 +40,7 @@ async fn run_hosted_photon(client: &photon::Client) -> Result<()> {
         .await?;
 
     match response.into_inner() {
-        PhotonResponse::PhotonFeatureCollection(fc) => {
+        PhotonResponse::StampedPhotonFeatureCollection(fc) => {
             for feature in &fc.features {
                 let coords = &feature.geometry.coordinates;
                 let props = &feature.properties;
@@ -60,19 +61,21 @@ async fn run_local_mailwoman(client: &mailwoman::Client) {
     let sample = "1600 Pennsylvania Ave NW, Washington, DC 20500";
     println!("\n=== Local Mailwoman /v1 API ===");
 
+    let parse_address: ParseRequestAddress = sample.parse().expect("valid address length");
     match client
-        .parse_post(&ParseRequest {
-            address: sample.to_string(),
-            debug: None,
+        .parse_address(&ParseRequest {
+            address: parse_address,
+            debug: false,
+            input_mode: None,
         })
         .await
     {
         Ok(res) => {
             let outcome = res.into_inner();
             println!(
-                "  /v1/parse -> {} solution(s) for {:?}",
-                outcome.solutions.len(),
-                outcome.input.body
+                "  /v1/parse -> {} component(s) for {:?}",
+                outcome.components.len(),
+                outcome.input
             );
         }
         Err(err) => {
@@ -83,30 +86,43 @@ async fn run_local_mailwoman(client: &mailwoman::Client) {
         }
     }
 
+    let geocode_address: GeocodeRequestAddress = sample.parse().expect("valid address length");
     match client
-        .geocode(&GeocodeRequest {
-            address: sample.to_string(),
+        .geocode_address(&GeocodeRequest {
+            address: geocode_address,
+            bias: vec![],
+            include_positions: false,
+            include_tree: false,
+            input_mode: None,
+            outcome_filter: vec![],
+            outcome_hint: None,
+            parent: None,
+            position_preference: None,
+            profile: None,
         })
         .await
     {
         Ok(res) => {
             let outcome = res.into_inner();
-            println!(
-                "  /v1/geocode -> tier={:?}, coords=({:?}, {:?}), locality={:?}",
-                outcome.resolution_tier, outcome.lat, outcome.lon, outcome.locality
-            );
+            println!("  /v1/geocode -> {outcome:?}");
         }
         Err(err) => {
             println!("  /v1/geocode -> {err} (mount gazetteer data under ./mailwoman-data)");
         }
     }
 
+    let batch_addresses: Vec<BatchRequestAddressesItem> = [
+        sample,
+        "10 Downing Street, London SW1A 2AA, UK",
+    ]
+    .into_iter()
+    .map(|addr| addr.parse().expect("valid address length"))
+    .collect();
+
     match client
-        .batch(&BatchRequest {
-            addresses: vec![
-                sample.to_string(),
-                "10 Downing Street, London SW1A 2AA, UK".to_string(),
-            ],
+        .geocode_batch(&BatchRequest {
+            addresses: batch_addresses,
+            input_mode: None,
         })
         .await
     {
@@ -115,14 +131,11 @@ async fn run_local_mailwoman(client: &mailwoman::Client) {
             println!("  /v1/batch -> {} result(s):", batch.results.len());
             for item in batch.results {
                 match item {
-                    BatchResponseResultsItem::GeocodeOutcome(outcome) => {
-                        println!(
-                            "    {:?} -> tier={:?}, coords=({:?}, {:?})",
-                            outcome.input, outcome.resolution_tier, outcome.lat, outcome.lon
-                        );
+                    BatchResponseResultsItem::GeocodeResult(outcome) => {
+                        println!("    result -> {outcome:?}");
                     }
-                    BatchResponseResultsItem::Object { input, error } => {
-                        println!("    {input:?} -> error={error}");
+                    BatchResponseResultsItem::RowError(err) => {
+                        println!("    {:?} -> error={}", err.input, err.error);
                     }
                 }
             }
