@@ -2,8 +2,8 @@ use anyhow::Result;
 use mailwoman_client::{
     libpostal, mailwoman, nominatim, photon,
     mailwoman::types::{
-        BatchRequest, BatchRequestAddressesItem, BatchResponseResultsItem, GeocodeRequest,
-        GeocodeRequestAddress, ParseRequest, ParseRequestAddress,
+        BatchRequest, BatchRequestAddressesItem, GeocodeRequest, GeocodeRequestAddress,
+        ParseRequest, ParseRequestAddress, StampedBatchResponseResultsItem,
     },
     photon::types::PhotonResponse,
 };
@@ -131,10 +131,10 @@ async fn run_local_mailwoman(client: &mailwoman::Client) {
             println!("  /v1/batch -> {} result(s):", batch.results.len());
             for item in batch.results {
                 match item {
-                    BatchResponseResultsItem::GeocodeResult(outcome) => {
+                    StampedBatchResponseResultsItem::GeocodeResult(outcome) => {
                         println!("    result -> {outcome:?}");
                     }
-                    BatchResponseResultsItem::RowError(err) => {
+                    StampedBatchResponseResultsItem::RowError(err) => {
                         println!("    {:?} -> error={}", err.input, err.error);
                     }
                 }
