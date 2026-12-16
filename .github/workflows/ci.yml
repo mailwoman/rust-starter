@@ -16,7 +16,9 @@ jobs:
         uses: dtolnay/rust-toolchain@stable
 
       - name: Install cargo-generate
-        uses: taiki-e/install-action@cargo-generate
+        uses: taiki-e/install-action@v2
+        with:
+          tool: cargo-generate
 
       - name: Render cargo-generate template with defaults
         run: cargo generate --path . --name rendered-rust-app --destination /tmp --silent
