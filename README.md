@@ -18,7 +18,7 @@ cargo generate gh:mailwoman/rust-starter --name my-app --silent
 ## Prerequisites
 
 - Rust 1.82 or newer (`mailwoman-client` uses `progenitor` and `reqwest` with `rustls`; `aws-lc-rs` requires a C compiler and `cmake` on the build host)
-- Docker or Podman (only required when calling the local `/v1/*` server)
+- Docker or Podman (only required when calling the local Mailwoman HTTP + OGC server)
 
 ## Quick start (zero local server setup)
 
@@ -31,7 +31,7 @@ cargo run
 `src/main.rs` constructs all four typed async clients exposed by `mailwoman-client`:
 
 - `mailwoman_client::photon_hosted()` (`https://photon.sister.software`)
-- `mailwoman_client::mailwoman_local()` (`http://127.0.0.1:3000`, or `MAILWOMAN_BASE_URL` when set)
+- `mailwoman_client::mailwoman_local()` (`http://127.0.0.1:9895`, or `MAILWOMAN_BASE_URL` when set)
 - `mailwoman_client::nominatim_local()` (`http://127.0.0.1:8080`)
 - `mailwoman_client::libpostal_local()` (`http://127.0.0.1:8081`)
 
@@ -45,7 +45,7 @@ mkdir -p mailwoman-data
 docker compose up -d
 ```
 
-Without geographic data in `./mailwoman-data`, the server boots in parse-only mode: `/v1/parse` succeeds and `/v1/geocode` and `/v1/batch` return HTTP `503`.
+Without geographic data in `./mailwoman-data`, the server boots in parse-only mode: `/parse` succeeds and `/geocode` and `/batch` return HTTP `503`.
 
 To enable local geocoding, pull the candidate gazetteer (and any national address-point bundles you need) into `./mailwoman-data`, then restart the container:
 

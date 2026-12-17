@@ -3,7 +3,7 @@ services:
     image: ghcr.io/sister-software/mailwoman:{{mailwoman_version}}
     platform: linux/amd64
     ports:
-      - "127.0.0.1:${MAILWOMAN_PORT:-{{mailwoman_port}}}:3000"
+      - "127.0.0.1:${MAILWOMAN_PORT:-{{mailwoman_port}}}:9895"
     volumes:
       - ${MAILWOMAN_DATA_HOST:-./mailwoman-data}:/data:ro
     environment:
@@ -17,7 +17,7 @@ services:
           "CMD",
           "node",
           "-e",
-          "fetch('http://127.0.0.1:3000/health').then((r) => process.exit(r.ok ? 0 : 1)).catch(() => process.exit(1))",
+          "fetch('http://127.0.0.1:9895/health').then((r) => process.exit(r.ok ? 0 : 1)).catch(() => process.exit(1))",
         ]
       interval: 30s
       timeout: 5s

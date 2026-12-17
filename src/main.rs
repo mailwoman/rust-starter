@@ -59,7 +59,7 @@ async fn run_hosted_photon(client: &photon::Client) -> Result<()> {
 
 async fn run_local_mailwoman(client: &mailwoman::Client) {
     let sample = "1600 Pennsylvania Ave NW, Washington, DC 20500";
-    println!("\n=== Local Mailwoman /v1 API ===");
+    println!("\n=== Local Mailwoman HTTP API ===");
 
     let parse_address: ParseRequestAddress = sample.parse().expect("valid address length");
     match client
@@ -73,14 +73,14 @@ async fn run_local_mailwoman(client: &mailwoman::Client) {
         Ok(res) => {
             let outcome = res.into_inner();
             println!(
-                "  /v1/parse -> {} component(s) for {:?}",
+                "  /parse -> {} component(s) for {:?}",
                 outcome.components.len(),
                 outcome.input
             );
         }
         Err(err) => {
             eprintln!(
-                "  /v1/parse failed ({err}). Start the local container with `docker compose up -d`."
+                "  /parse failed ({err}). Start the local container with `docker compose up -d`."
             );
             return;
         }
@@ -104,10 +104,10 @@ async fn run_local_mailwoman(client: &mailwoman::Client) {
     {
         Ok(res) => {
             let outcome = res.into_inner();
-            println!("  /v1/geocode -> {outcome:?}");
+            println!("  /geocode -> {outcome:?}");
         }
         Err(err) => {
-            println!("  /v1/geocode -> {err} (mount gazetteer data under ./mailwoman-data)");
+            println!("  /geocode -> {err} (mount gazetteer data under ./mailwoman-data)");
         }
     }
 
@@ -128,7 +128,7 @@ async fn run_local_mailwoman(client: &mailwoman::Client) {
     {
         Ok(res) => {
             let batch = res.into_inner();
-            println!("  /v1/batch -> {} result(s):", batch.results.len());
+            println!("  /batch -> {} result(s):", batch.results.len());
             for item in batch.results {
                 match item {
                     StampedBatchResponseResultsItem::GeocodeResult(outcome) => {
@@ -141,7 +141,7 @@ async fn run_local_mailwoman(client: &mailwoman::Client) {
             }
         }
         Err(err) => {
-            println!("  /v1/batch -> {err} (mount gazetteer data under ./mailwoman-data)");
+            println!("  /batch -> {err} (mount gazetteer data under ./mailwoman-data)");
         }
     }
 }

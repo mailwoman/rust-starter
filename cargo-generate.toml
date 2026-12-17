@@ -5,12 +5,12 @@ exclude = [".github"]
 [placeholders.mailwoman_version]
 type = "string"
 prompt = "Mailwoman container image tag from ghcr.io/sister-software/mailwoman?"
-default = "12.6.0"
+default = "latest"
 
 [placeholders.mailwoman_port]
 type = "string"
-prompt = "Localhost port to expose the Mailwoman /v1 HTTP API?"
-default = "3000"
+prompt = "Localhost port to expose the Mailwoman HTTP + OGC API?"
+default = "9895"
 
 [placeholders.refuse_obligations]
 type = "string"
