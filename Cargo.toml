@@ -7,5 +7,5 @@ description = "Rust application using Mailwoman for postal-address parsing and g
 
 [dependencies]
 anyhow = "1"
-mailwoman-client = "12.7.0"
+mailwoman-client = "13.0.0"
 tokio = { version = "1", features = ["macros", "rt-multi-thread"] }

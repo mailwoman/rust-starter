@@ -12,10 +12,10 @@ type = "string"
 prompt = "Localhost port to expose the Mailwoman HTTP + OGC API?"
 default = "9895"
 
-[placeholders.refuse_obligations]
+[placeholders.data_policy]
 type = "string"
-prompt = "Comma-separated dataset license obligations to refuse (leave empty to allow all)?"
-default = "share-alike"
+prompt = "Standing data-license policy (standard, strict, or comma-separated rules like no-share-alike)?"
+default = "standard"
 
 [placeholders.author_name]
 type = "string"

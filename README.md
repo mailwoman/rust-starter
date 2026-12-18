@@ -37,7 +37,7 @@ cargo run
 
 ## Run the local Mailwoman server
 
-Copy `.env.example` to `.env` if you want to customize the port, data directory, or `MAILWOMAN_REFUSE_OBLIGATIONS`:
+Copy `.env.example` to `.env` if you want to customize the port, data directory, or `MAILWOMAN_DATA_POLICY`:
 
 ```sh
 cp .env.example .env
@@ -47,10 +47,10 @@ docker compose up -d
 
 Without geographic data in `./mailwoman-data`, the server boots in parse-only mode: `/parse` succeeds and `/geocode` and `/batch` return HTTP `503`.
 
-To enable local geocoding, pull the candidate gazetteer (and any national address-point bundles you need) into `./mailwoman-data`, then restart the container:
+To enable local geocoding, pull the places gazetteer (and any national address-point bundles you need) into `./mailwoman-data`, then restart the container:
 
 ```sh
-npx mailwoman data pull candidate --data-root ./mailwoman-data
+npx mailwoman data pull places --data-root ./mailwoman-data
 npx mailwoman data pull us --only dc --data-root ./mailwoman-data
 docker compose restart mailwoman
 ```

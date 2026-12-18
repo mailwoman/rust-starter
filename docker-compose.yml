@@ -8,7 +8,7 @@ services:
       - ${MAILWOMAN_DATA_HOST:-./mailwoman-data}:/data:ro
     environment:
       MAILWOMAN_DATA_ROOT: /data
-      MAILWOMAN_REFUSE_OBLIGATIONS: "${MAILWOMAN_REFUSE_OBLIGATIONS:-{{refuse_obligations}}}"
+      MAILWOMAN_DATA_POLICY: "${MAILWOMAN_DATA_POLICY:-{{data_policy}}}"
       # Optional commercial license key (leave unset for AGPL-3.0-only use).
       MAILWOMAN_LICENSE_KEY: "${MAILWOMAN_LICENSE_KEY:-}"
     healthcheck:
