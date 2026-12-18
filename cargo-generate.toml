@@ -1,6 +1,6 @@
 [template]
 cargo_generate_version = ">=0.20.0"
-exclude = [".github"]
+exclude = [".github", "README.*.md"]
 
 [placeholders.mailwoman_version]
 type = "string"
