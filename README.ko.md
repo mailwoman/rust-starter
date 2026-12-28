@@ -75,4 +75,4 @@ docker compose restart mailwoman
 
 - `ghcr.io/sister-software/mailwoman`이 `linux/amd64` 바이너리를 배포하므로 `docker-compose.yml`에는 `platform: linux/amd64`가 설정되어 있습니다.
 - `docker-compose.yml`은 `./mailwoman-data`를 읽기 전용(`:ro`)으로 마운트합니다. 배포된 Mailwoman SQLite 번들은 롤백 저널(rollback journal)을 사용하므로 읽기 전용으로 문제없이 열립니다.
-- 이 템플릿과 생성되는 스타터 보일러플레이트는 MIT License 하에 배포됩니다([LICENSE](./LICENSE) 참조). Mailwoman 서버 컨테이너 이미지(`ghcr.io/sister-software/mailwoman`)와 `mailwoman-client` 크레이트는 `AGPL-3.0-only OR LicenseRef-Commercial` 하에 별도로 라이선스됩니다([`sister-software/mailwoman`](https://github.com/sister-software/mailwoman) 참조).
+- 이 템플릿과 생성되는 스타터 보일러플레이트는 MIT License 하에 배포됩니다([LICENSE](./LICENSE) 참조). `mailwoman-client` Rust HTTP 크레이트는 다음 클라이언트 릴리스부터 `Apache-2.0` 라이선스로 전환되며, Mailwoman 서버 컨테이너 이미지(`ghcr.io/sister-software/mailwoman`)는 `AGPL-3.0-only OR LicenseRef-Commercial` 이중 라이선스를 유지합니다([`sister-software/mailwoman`](https://github.com/sister-software/mailwoman) 참조).
