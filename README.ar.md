@@ -77,6 +77,6 @@ docker compose restart mailwoman
 
 - يضبط `docker-compose.yml` الخيار `platform: linux/amd64` لأن `ghcr.io/sister-software/mailwoman` يوفّر ملفات تنفيذية لمعمارية `linux/amd64`.
 - يركّب `docker-compose.yml` المجلد `./mailwoman-data` للقراءة فقط (`:ro`). تستخدم حزم SQLite المنشورة من Mailwoman سجلات التراجع (rollback journals) وتُفتح للقراءة فقط بسلاسة.
-- هذا القالب والشيفرة الأساسية المُولَّدة مرخّصان بموجب MIT License (راجع [LICENSE](./LICENSE)). وتنتقل حزمة عميل HTTP ‏`mailwoman-client` إلى ترخيص `Apache-2.0` مع إصدار العميل المنشور القادم، بينما تبقى صورة حاوية خادم Mailwoman (`ghcr.io/sister-software/mailwoman`) تحت الترخيص المزدوج `AGPL-3.0-only OR LicenseRef-Commercial` (راجع [`sister-software/mailwoman`](https://github.com/sister-software/mailwoman)).
+- هذا القالب والشيفرة الأساسية المُولَّدة مرخّصان بموجب MIT License (راجع [LICENSE](./LICENSE)). وحزمة عميل HTTP ‏`mailwoman-client` مرخّصة بموجب `Apache-2.0`، بينما تبقى صورة حاوية خادم Mailwoman (`ghcr.io/sister-software/mailwoman`) تحت الترخيص المزدوج `AGPL-3.0-only OR LicenseRef-Commercial` (راجع [`sister-software/mailwoman`](https://github.com/sister-software/mailwoman)).
 
 </div>

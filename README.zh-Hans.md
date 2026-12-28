@@ -75,4 +75,4 @@ docker compose restart mailwoman
 
 - `docker-compose.yml` 设置了 `platform: linux/amd64`，因为 `ghcr.io/sister-software/mailwoman` 分发的是 `linux/amd64` 二进制文件。
 - `docker-compose.yml` 以只读方式（`:ro`）挂载 `./mailwoman-data`。发布的 Mailwoman SQLite 数据包使用回滚日志（rollback journal），可安全地以只读模式打开。
-- 本模板及生成的启动样板代码采用 MIT License 许可（参见 [LICENSE](./LICENSE)）。`mailwoman-client` Rust HTTP crate 自下一个发布的客户端版本起采用 `Apache-2.0` 许可，而 Mailwoman 服务器容器镜像（`ghcr.io/sister-software/mailwoman`）仍采用 `AGPL-3.0-only OR LicenseRef-Commercial` 双重许可（参见 [`sister-software/mailwoman`](https://github.com/sister-software/mailwoman)）。
+- 本模板及生成的启动样板代码采用 MIT License 许可（参见 [LICENSE](./LICENSE)）。`mailwoman-client` Rust HTTP crate 采用 `Apache-2.0` 许可，而 Mailwoman 服务器容器镜像（`ghcr.io/sister-software/mailwoman`）仍采用 `AGPL-3.0-only OR LicenseRef-Commercial` 双重许可（参见 [`sister-software/mailwoman`](https://github.com/sister-software/mailwoman)）。

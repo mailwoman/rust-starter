@@ -89,15 +89,20 @@ async fn run_local_mailwoman(client: &mailwoman::Client) {
     let geocode_address: GeocodeRequestAddress = sample.parse().expect("valid address length");
     match client
         .geocode_address(&GeocodeRequest {
+            access_hint_router: None,
             address: geocode_address,
+            allow_osm_standardization: false,
             bias: vec![],
+            include_access_hint: false,
             include_positions: false,
+            include_standardized: false,
             include_tree: false,
             input_mode: None,
             outcome_filter: vec![],
             outcome_hint: None,
             parent: None,
             position_preference: None,
+            postal_standard: None,
             profile: None,
         })
         .await
