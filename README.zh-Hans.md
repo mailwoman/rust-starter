@@ -14,7 +14,7 @@
 
 # Mailwoman Rust 启动模板
 
-适用于使用 [`mailwoman-client`](https://crates.io/crates/mailwoman-client) 和 [`ghcr.io/sister-software/mailwoman`](https://github.com/sister-software/mailwoman) 容器镜像的 Rust 应用的 [`cargo-generate`](https://cargo-generate.github.io/cargo-generate/) 启动模板。
+适用于通过 [`mailwoman-client`](https://crates.io/crates/mailwoman-client) 和 [`ghcr.io/sister-software/mailwoman`](https://github.com/sister-software/mailwoman) 容器镜像使用离线地址智能平台 [Mailwoman](https://mailwoman.post) 的 Rust 应用的 [`cargo-generate`](https://cargo-generate.github.io/cargo-generate/) 启动模板。
 
 ## 创建项目
 

@@ -14,7 +14,7 @@
 
 # Plantilla inicial de Mailwoman para Rust
 
-Plantilla inicial de [`cargo-generate`](https://cargo-generate.github.io/cargo-generate/) para aplicaciones en Rust que utilizan [`mailwoman-client`](https://crates.io/crates/mailwoman-client) y la imagen de contenedor [`ghcr.io/sister-software/mailwoman`](https://github.com/sister-software/mailwoman).
+Plantilla inicial de [`cargo-generate`](https://cargo-generate.github.io/cargo-generate/) para aplicaciones en Rust que utilizan [Mailwoman](https://mailwoman.post) —la plataforma sin conexión de inteligencia de direcciones— mediante [`mailwoman-client`](https://crates.io/crates/mailwoman-client) y la imagen de contenedor [`ghcr.io/sister-software/mailwoman`](https://github.com/sister-software/mailwoman).
 
 ## Crear un proyecto
 

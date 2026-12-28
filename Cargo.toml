@@ -3,7 +3,7 @@ name = "{{project-name}}"
 version = "0.1.0"
 edition = "2021"
 license = "MIT"
-description = "Rust application using Mailwoman for postal-address parsing and geocoding."
+description = "Rust application using Mailwoman — the offline address intelligence platform for parsing, geocoding, and record matching."
 
 [dependencies]
 anyhow = "1"

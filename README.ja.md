@@ -14,7 +14,7 @@
 
 # Mailwoman Rust スターター
 
-[`mailwoman-client`](https://crates.io/crates/mailwoman-client) と [`ghcr.io/sister-software/mailwoman`](https://github.com/sister-software/mailwoman) コンテナイメージを使用する Rust アプリケーション向けの [`cargo-generate`](https://cargo-generate.github.io/cargo-generate/) スターターテンプレートです。
+[`mailwoman-client`](https://crates.io/crates/mailwoman-client) と [`ghcr.io/sister-software/mailwoman`](https://github.com/sister-software/mailwoman) コンテナイメージを介して、オフライン住所インテリジェンス基盤 [Mailwoman](https://mailwoman.post) を利用する Rust アプリケーション向けの [`cargo-generate`](https://cargo-generate.github.io/cargo-generate/) スターターテンプレートです。
 
 ## プロジェクトの作成
 

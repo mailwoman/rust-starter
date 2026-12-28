@@ -14,7 +14,7 @@
 
 # Mailwoman Rust-Starter
 
-[`cargo-generate`](https://cargo-generate.github.io/cargo-generate/)-Starter-Vorlage für Rust-Anwendungen mit [`mailwoman-client`](https://crates.io/crates/mailwoman-client) und dem Container-Image [`ghcr.io/sister-software/mailwoman`](https://github.com/sister-software/mailwoman).
+[`cargo-generate`](https://cargo-generate.github.io/cargo-generate/)-Starter-Vorlage für Rust-Anwendungen mit [Mailwoman](https://mailwoman.post) – der Offline-Plattform für Adressintelligenz – über [`mailwoman-client`](https://crates.io/crates/mailwoman-client) und das Container-Image [`ghcr.io/sister-software/mailwoman`](https://github.com/sister-software/mailwoman).
 
 ## Projekt erstellen
 

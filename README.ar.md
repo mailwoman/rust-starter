@@ -16,7 +16,7 @@
 
 # قالب البداية لـ Mailwoman بلغة Rust
 
-قالب بداية لـ [`cargo-generate`](https://cargo-generate.github.io/cargo-generate/) لتطبيقات Rust التي تستخدم [`mailwoman-client`](https://crates.io/crates/mailwoman-client) وصورة الحاوية [`ghcr.io/sister-software/mailwoman`](https://github.com/sister-software/mailwoman).
+قالب بداية لـ [`cargo-generate`](https://cargo-generate.github.io/cargo-generate/) لتطبيقات Rust التي تستخدم [Mailwoman](https://mailwoman.post) — منصة ذكاء العناوين العاملة دون اتصال بالإنترنت — عبر [`mailwoman-client`](https://crates.io/crates/mailwoman-client) وصورة الحاوية [`ghcr.io/sister-software/mailwoman`](https://github.com/sister-software/mailwoman).
 
 ## إنشاء مشروع
 

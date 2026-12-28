@@ -14,7 +14,7 @@
 
 # Mailwoman Rust 啟動範本
 
-適用於使用 [`mailwoman-client`](https://crates.io/crates/mailwoman-client) 與 [`ghcr.io/sister-software/mailwoman`](https://github.com/sister-software/mailwoman) 容器映像的 Rust 應用程式之 [`cargo-generate`](https://cargo-generate.github.io/cargo-generate/) 啟動範本。
+適用於透過 [`mailwoman-client`](https://crates.io/crates/mailwoman-client) 與 [`ghcr.io/sister-software/mailwoman`](https://github.com/sister-software/mailwoman) 容器映像使用離線地址智慧平台 [Mailwoman](https://mailwoman.post) 的 Rust 應用程式之 [`cargo-generate`](https://cargo-generate.github.io/cargo-generate/) 啟動範本。
 
 ## 建立專案
 
